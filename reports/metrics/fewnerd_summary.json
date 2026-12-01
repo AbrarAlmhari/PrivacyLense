@@ -1,0 +1,152 @@
+{
+  "source": "DFKI-SLT/few-nerd (supervised configuration)",
+  "licence": "CC BY-SA 4.0",
+  "splits": {
+    "test": {
+      "validation": {
+        "sentences": 37648,
+        "tokens_and_tags_differ": 0,
+        "unknown_tags": 0,
+        "empty_sentences": 0,
+        "duplicate_sentences": 588
+      },
+      "left_out": {
+        "excluded_organisation_type_or_html": 2279,
+        "contains_a_person": 12211,
+        "duplicate_sentence": 257
+      },
+      "usable": {
+        "documents": 22901,
+        "entities": {
+          "ORG": 8952,
+          "LOCATION": 11382
+        },
+        "documents_with_org": 5541,
+        "average_characters": 121.8,
+        "sentences_per_organisation_type": {
+          "organization-other": 1966,
+          "organization-company": 1818,
+          "organization-education": 840,
+          "organization-government/governmentagency": 705,
+          "organization-media/newspaper": 469,
+          "building-hospital": 190
+        }
+      },
+      "sample": {
+        "documents": 3000,
+        "entities": {
+          "ORG": 1229,
+          "LOCATION": 1595
+        },
+        "documents_with_org": 758,
+        "average_characters": 123.2,
+        "sentences_per_organisation_type": {
+          "organization-company": 261,
+          "organization-other": 257,
+          "organization-education": 108,
+          "organization-government/governmentagency": 96,
+          "organization-media/newspaper": 64,
+          "building-hospital": 26
+        }
+      }
+    },
+    "validation": {
+      "validation": {
+        "sentences": 18824,
+        "tokens_and_tags_differ": 0,
+        "unknown_tags": 0,
+        "empty_sentences": 0,
+        "duplicate_sentences": 145
+      },
+      "left_out": {
+        "contains_a_person": 6273,
+        "excluded_organisation_type_or_html": 1104,
+        "already_in_an_earlier_split": 245,
+        "duplicate_sentence": 47
+      },
+      "usable": {
+        "documents": 11155,
+        "entities": {
+          "LOCATION": 5369,
+          "ORG": 4403
+        },
+        "documents_with_org": 2659,
+        "average_characters": 121.9,
+        "sentences_per_organisation_type": {
+          "organization-other": 958,
+          "organization-company": 850,
+          "organization-education": 413,
+          "organization-government/governmentagency": 345,
+          "organization-media/newspaper": 238,
+          "building-hospital": 73
+        }
+      },
+      "sample": {
+        "documents": 2000,
+        "entities": {
+          "ORG": 816,
+          "LOCATION": 964
+        },
+        "documents_with_org": 488,
+        "average_characters": 123.4,
+        "sentences_per_organisation_type": {
+          "organization-other": 165,
+          "organization-company": 159,
+          "organization-education": 71,
+          "organization-government/governmentagency": 59,
+          "organization-media/newspaper": 52,
+          "building-hospital": 14
+        }
+      }
+    },
+    "train": {
+      "validation": {
+        "sentences": 131767,
+        "tokens_and_tags_differ": 0,
+        "unknown_tags": 0,
+        "empty_sentences": 0,
+        "duplicate_sentences": 6657
+      },
+      "left_out": {
+        "contains_a_person": 42762,
+        "excluded_organisation_type_or_html": 7790,
+        "already_in_an_earlier_split": 2486,
+        "duplicate_sentence": 2654
+      },
+      "usable": {
+        "documents": 76075,
+        "entities": {
+          "ORG": 30242,
+          "LOCATION": 37985
+        },
+        "documents_with_org": 18565,
+        "average_characters": 122.7,
+        "sentences_per_organisation_type": {
+          "organization-other": 6747,
+          "organization-company": 6115,
+          "organization-education": 2868,
+          "organization-government/governmentagency": 2310,
+          "organization-media/newspaper": 1566,
+          "building-hospital": 564
+        }
+      },
+      "sample": {
+        "documents": 20000,
+        "entities": {
+          "LOCATION": 10245,
+          "ORG": 26118
+        },
+        "documents_with_org": 16000,
+        "average_characters": 138.3,
+        "sentences_per_organisation_type": {
+          "organization-other": 5785,
+          "organization-company": 5299,
+          "organization-education": 2453,
+          "organization-government/governmentagency": 1994,
+          "organization-media/newspaper": 1356,
+          "building-hospital": 492
+        }
+      }
+    }
+  }
+}

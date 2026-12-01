@@ -27,6 +27,7 @@ def main() -> int:
     parser.add_argument("--output-dir", help="save the model here instead of model.output_dir")
     parser.add_argument("--extra-repeat", type=int, help="override model.extra_train_repeat")
     parser.add_argument("--no-extra", action="store_true", help="train on the Nemotron data only")
+    parser.add_argument("--extra-file", action="append", help="use these extra training files instead of model.extra_train_files (repeatable)")
     arguments = parser.parse_args()
 
     config = load_config()
@@ -35,6 +36,8 @@ def main() -> int:
         config["model"]["output_dir"] = arguments.output_dir
     if arguments.extra_repeat is not None:
         config["model"]["extra_train_repeat"] = arguments.extra_repeat
+    if arguments.extra_file:
+        config["model"]["extra_train_files"] = arguments.extra_file
     if arguments.no_extra:
         config["model"]["extra_train_files"] = []
 

@@ -77,12 +77,15 @@ def main() -> int:
         sets = {
             "nemotron_validation": (load_processed("validation", config), "model"),
             "org_supplement_validation": (read_jsonl("org_supplement_validation.jsonl", config), "model"),
+            "fewnerd_validation": (read_jsonl("fewnerd_validation.jsonl", config), "model"),
             "synthetic_dev": (load_synthetic("dev", config), "model"),
+            "synthetic_dev_full_pipeline": (load_synthetic("dev", config), "pipeline"),
         }
     else:
         sets = {
             "nemotron_test": (load_processed("test", config), "model"),
             "org_supplement_test": (read_jsonl("org_supplement_test.jsonl", config), "model"),
+            "fewnerd_test": (read_jsonl("fewnerd_test.jsonl", config), "model"),
             "synthetic_test_ai_layer": (load_synthetic("test", config), "model"),
             "synthetic_test_full_pipeline": (load_synthetic("test", config), "pipeline"),
         }
@@ -97,10 +100,11 @@ def main() -> int:
             scorer = model_scores if kind == "model" else pipeline_scores
             scores = scorer(documents, loaded, config)
             results[name][set_name] = {"documents": len(documents), **scores}
-            overall, org = scores["overall"], scores["per_category"]["ORG"]
+            overall, org, address = scores["overall"], scores["per_category"]["ORG"], scores["per_category"]["ADDRESS"]
             print(
                 f"{name:<12} {set_name:<30} overall F1={overall['f1']:.4f}  ORG P={org['precision']:.3f} "
-                f"R={org['recall']:.3f} F1={org['f1']:.4f} (n={org['support']})  [{time.time() - started:.0f}s]"
+                f"R={org['recall']:.3f} F1={org['f1']:.4f} (n={org['support']})  ADDRESS F1={address['f1']:.4f} "
+                f"(n={address['support']})  [{time.time() - started:.0f}s]"
             )
 
     metrics_dir = resolve_path(config["evaluation"]["metrics_dir"])
@@ -113,14 +117,29 @@ def main() -> int:
     return 0
 
 
+TEST_FIGURES = (
+    ("nemotron_test", "public_test", "Public test set (3,000 Nemotron-PII documents)"),
+    ("org_supplement_test", "org_supplement_test", "Team's ORG documents: 4 held-out templates (100 documents)"),
+    ("fewnerd_test", "fewnerd_test", "Few-NERD test sentences (3,000)"),
+    ("synthetic_test_ai_layer", "synthetic_test", "Synthetic test documents (40), AI model only"),
+)
+# First figure number for each comparison, so older comparisons keep their files.
+FIGURE_NUMBERS = {"v1_v2": 13, "v2_v3": 16}
+
+
 def save_test_figures(results: dict, config: dict) -> None:
-    """One bar chart per test set: F1 per category, the first model in grey."""
+    """One bar chart per test set: F1 per category, the first model in grey.
+
+    Files are named after the compared models, e.g. ``16_v2_v3_public_test.png``.
+    """
     figures_dir = resolve_path(config["data"]["figures_dir"])
-    for set_name, figure_name, title in (
-        ("nemotron_test", "13_v1_v2_public_test.png", "Public test set (3,000 Nemotron-PII documents)"),
-        ("org_supplement_test", "14_v1_v2_org_supplement_test.png", "Team's ORG documents: 4 held-out templates (100 documents)"),
-        ("synthetic_test_ai_layer", "15_v1_v2_synthetic_test.png", "Synthetic test documents (40), AI model only"),
-    ):
+    tag = "_".join(results)
+    number = FIGURE_NUMBERS.get(tag, 20)
+    for set_name, file_part, title in TEST_FIGURES:
+        if not all(set_name in results[name] for name in results):
+            continue
+        figure_name = f"{number}_{tag}_{file_part}.png"
+        number += 1
         scores = {name: results[name][set_name] for name in results}
         categories = tuple(c for c in NER_CATEGORIES if any(s["per_category"][c]["support"] for s in scores.values()))
         figure = plot_model_comparison(scores, categories, title=title, colors=["#b6bfcc", "#2a9d8f", "#457b9d"])

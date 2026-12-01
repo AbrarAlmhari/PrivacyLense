@@ -1,0 +1,176 @@
+{
+  "dataset": "ai4privacy/pii-masking-200k (English file)",
+  "purpose": "assessment only; not used for training",
+  "dataset_summary": {
+    "rows": 43501,
+    "duplicate_texts": 0,
+    "all_lower_case_texts": 9,
+    "median_characters": 165,
+    "spans": 137093,
+    "spans_glued_to_a_letter_or_digit": 4089,
+    "distinct_labels": 56,
+    "label_counts": {
+      "FIRSTNAME": 13323,
+      "LASTNAME": 4817,
+      "DATE": 4555,
+      "EMAIL": 4092,
+      "PREFIX": 3446,
+      "AMOUNT": 3103,
+      "USERNAME": 3056,
+      "JOBTITLE": 2954,
+      "URL": 2910,
+      "TIME": 2883,
+      "JOBAREA": 2882,
+      "MIDDLENAME": 2881,
+      "ACCOUNTNUMBER": 2831,
+      "STREET": 2799,
+      "ACCOUNTNAME": 2793,
+      "CITY": 2787,
+      "COUNTY": 2745,
+      "STATE": 2735,
+      "IPV4": 2720,
+      "BUILDINGNUMBER": 2714,
+      "JOBTYPE": 2710,
+      "CURRENCYSYMBOL": 2678,
+      "PASSWORD": 2622,
+      "SEX": 2606,
+      "CREDITCARDNUMBER": 2574,
+      "COMPANYNAME": 2502,
+      "PHONENUMBER": 2425,
+      "BITCOINADDRESS": 2403,
+      "IPV6": 2401,
+      "GENDER": 2385,
+      "AGE": 2370,
+      "DOB": 2354,
+      "ZIPCODE": 2322,
+      "SECONDARYADDRESS": 2307,
+      "MASKEDNUMBER": 2131,
+      "USERAGENT": 2084,
+      "SSN": 2045,
+      "IP": 1985,
+      "IBAN": 1973,
+      "CURRENCY": 1908,
+      "PHONEIMEI": 1875,
+      "NEARBYGPSCOORDINATE": 1651,
+      "ETHEREUMADDRESS": 1624,
+      "CREDITCARDISSUER": 1510,
+      "MAC": 1114,
+      "ORDINALDIRECTION": 1109,
+      "VEHICLEVRM": 950,
+      "CREDITCARDCVV": 869,
+      "EYECOLOR": 868,
+      "LITECOINADDRESS": 850,
+      "VEHICLEVIN": 849,
+      "HEIGHT": 837,
+      "CURRENCYCODE": 828,
+      "CURRENCYNAME": 817,
+      "BIC": 793,
+      "PIN": 738
+    },
+    "distinct_company_names": 2122,
+    "card_numbers": 2574,
+    "card_numbers_passing_checksum": 266
+  },
+  "sample": {
+    "documents": 2000,
+    "seed": 7
+  },
+  "ai_model": {
+    "overall": {
+      "precision": 0.7428,
+      "recall": 0.7084,
+      "f1": 0.7252,
+      "true_positives": 1115,
+      "false_positives": 386,
+      "false_negatives": 459,
+      "support": 1574
+    },
+    "per_category": {
+      "PERSON": {
+        "precision": 0.8714,
+        "recall": 0.8575,
+        "f1": 0.8644,
+        "true_positives": 698,
+        "false_positives": 103,
+        "false_negatives": 116,
+        "support": 814
+      },
+      "ORG": {
+        "precision": 0.264,
+        "recall": 0.4052,
+        "f1": 0.3197,
+        "true_positives": 47,
+        "false_positives": 131,
+        "false_negatives": 69,
+        "support": 116
+      },
+      "LOCATION": {
+        "precision": 0.7772,
+        "recall": 0.7709,
+        "f1": 0.774,
+        "true_positives": 286,
+        "false_positives": 82,
+        "false_negatives": 85,
+        "support": 371
+      },
+      "ADDRESS": {
+        "precision": 0.5455,
+        "recall": 0.3077,
+        "f1": 0.3934,
+        "true_positives": 84,
+        "false_positives": 70,
+        "false_negatives": 189,
+        "support": 273
+      }
+    }
+  },
+  "rule_layer": {
+    "overall": {
+      "precision": 0.8797,
+      "recall": 0.7453,
+      "f1": 0.8069,
+      "true_positives": 395,
+      "false_positives": 54,
+      "false_negatives": 135,
+      "support": 530
+    },
+    "per_category": {
+      "EMAIL": {
+        "precision": 0.9851,
+        "recall": 0.99,
+        "f1": 0.9875,
+        "true_positives": 198,
+        "false_positives": 3,
+        "false_negatives": 2,
+        "support": 200
+      },
+      "PHONE": {
+        "precision": 0.9062,
+        "recall": 0.7699,
+        "f1": 0.8325,
+        "true_positives": 87,
+        "false_positives": 9,
+        "false_negatives": 26,
+        "support": 113
+      },
+      "CREDIT_CARD": {
+        "precision": 0.1429,
+        "recall": 0.0614,
+        "f1": 0.0859,
+        "true_positives": 7,
+        "false_positives": 42,
+        "false_negatives": 107,
+        "support": 114
+      },
+      "IBAN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 103,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 103
+      }
+    }
+  }
+}

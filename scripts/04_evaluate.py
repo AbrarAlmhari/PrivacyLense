@@ -17,6 +17,10 @@ B. Synthetic documents (fictional letters, CVs, forms... from data/synthetic)
 C. The team's ORG documents (only if scripts/05_prepare_org_supplement.py was run)
    6. our fine-tuned model on the 4 held-out templates (100 documents)
 
+D. Few-NERD (only if scripts/07_prepare_fewnerd.py was run)
+   7. our fine-tuned model on 3,000 Few-NERD test sentences (ORG, LOCATION)
+
+
 Results go to reports/metrics/ and reports/figures/.
 """
 
@@ -111,9 +115,9 @@ def evaluate_public_test_set(config: dict) -> tuple[dict, list[dict]]:
     return results, errors
 
 
-def evaluate_org_supplement(config: dict) -> dict | None:
-    """Part C: the model on the held-out templates of the team's ORG documents."""
-    path = resolve_path(config["data"]["processed_dir"]) / "org_supplement_test.jsonl"
+def evaluate_org_supplement(config: dict, file_name: str = "org_supplement_test.jsonl") -> dict | None:
+    """Parts C, D and E: the model on the team's held-out templates, the Few-NERD test sentences or the AddressTable test documents."""
+    path = resolve_path(config["data"]["processed_dir"]) / file_name
     if not path.exists():
         return None
     with open(path, encoding="utf-8") as file:
@@ -221,10 +225,13 @@ def main() -> int:
     public, public_errors = evaluate_public_test_set(config)
     synthetic, synthetic_errors = evaluate_synthetic(config)
     org_supplement = evaluate_org_supplement(config)
+    fewnerd = evaluate_org_supplement(config, "fewnerd_test.jsonl")
 
     results = {"public_test_set": public, "synthetic_documents": synthetic}
     if org_supplement is not None:
         results["org_supplement_test_set"] = org_supplement
+    if fewnerd is not None:
+        results["fewnerd_test_set"] = fewnerd
     with open(metrics_dir / "evaluation_results.json", "w", encoding="utf-8") as file:
         json.dump(results, file, indent=2)
     write_errors(metrics_dir / "error_analysis_public_test.csv", public_errors)
@@ -241,6 +248,8 @@ def main() -> int:
     print_scores("B5. Complete pipeline, synthetic held-out test set", synthetic["full_pipeline_on_test"])
     if org_supplement is not None:
         print_scores(f"C6. Fine-tuned model, ORG supplement held-out templates ({org_supplement['documents']} docs)", org_supplement)
+    if fewnerd is not None:
+        print_scores(f"D7. Fine-tuned model, Few-NERD test sentences ({fewnerd['documents']})", fewnerd)
     print(f"\nErrors listed: {len(public_errors)} (public sample), {len(synthetic_errors)} (synthetic test)")
     print("Details: reports/metrics/evaluation_results.json, figures in reports/figures/")
     return 0
