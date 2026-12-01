@@ -1,0 +1,99 @@
+{
+  "source": "AddressTable v2.0 (Zenodo record 23867804), named records of: Hospital, CollegeOrUniversity, GovernmentOrganization, EducationalOrganization, School, Library, Museum",
+  "licence": "CC BY 4.0 (Zenodo record); addresses from OpenStreetMap under ODbL 1.0, see ATTRIBUTION.md",
+  "records_loaded": 142537,
+  "records_dropped": {
+    "other country": 35512,
+    "name is not clearly an organisation": 12759,
+    "incomplete or several values": 728
+  },
+  "records_kept": 93538,
+  "distinct_organisations": 6090,
+  "organisations_per_split": {
+    "train": 4263,
+    "validation": 609,
+    "test": 1218
+  },
+  "splits": {
+    "train": {
+      "documents": 4000,
+      "labels": {
+        "LOCATION": 6045,
+        "ORG": 4000,
+        "ADDRESS": 2727,
+        "PERSON": 1007
+      },
+      "organisation_types": {
+        "CollegeOrUniversity": 1061,
+        "School": 1033,
+        "Hospital": 775,
+        "EducationalOrganization": 372,
+        "GovernmentOrganization": 298,
+        "Museum": 249,
+        "Library": 212
+      },
+      "countries": {
+        "us": 3382,
+        "au": 326,
+        "ca": 132,
+        "nz": 81,
+        "gb": 78,
+        "ie": 1
+      },
+      "templates": 16
+    },
+    "validation": {
+      "documents": 500,
+      "labels": {
+        "LOCATION": 663,
+        "ORG": 500,
+        "ADDRESS": 337,
+        "PERSON": 333
+      },
+      "organisation_types": {
+        "CollegeOrUniversity": 144,
+        "School": 121,
+        "Hospital": 99,
+        "EducationalOrganization": 42,
+        "GovernmentOrganization": 39,
+        "Library": 29,
+        "Museum": 26
+      },
+      "countries": {
+        "us": 438,
+        "au": 28,
+        "gb": 14,
+        "ca": 11,
+        "nz": 9
+      },
+      "templates": 3
+    },
+    "test": {
+      "documents": 1000,
+      "labels": {
+        "LOCATION": 1597,
+        "ORG": 1000,
+        "ADDRESS": 796,
+        "PERSON": 587
+      },
+      "organisation_types": {
+        "CollegeOrUniversity": 270,
+        "School": 266,
+        "Hospital": 199,
+        "GovernmentOrganization": 73,
+        "EducationalOrganization": 71,
+        "Museum": 70,
+        "Library": 51
+      },
+      "countries": {
+        "us": 847,
+        "au": 86,
+        "ca": 32,
+        "gb": 22,
+        "nz": 12,
+        "ie": 1
+      },
+      "templates": 5
+    }
+  }
+}
