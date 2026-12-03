@@ -80,12 +80,14 @@ def main() -> int:
             "fewnerd_validation": (read_jsonl("fewnerd_validation.jsonl", config), "model"),
             "synthetic_dev": (load_synthetic("dev", config), "model"),
             "synthetic_dev_full_pipeline": (load_synthetic("dev", config), "pipeline"),
+            "addresstable_validation": (read_jsonl("addresstable_validation.jsonl", config), "model"),
         }
     else:
         sets = {
             "nemotron_test": (load_processed("test", config), "model"),
             "org_supplement_test": (read_jsonl("org_supplement_test.jsonl", config), "model"),
             "fewnerd_test": (read_jsonl("fewnerd_test.jsonl", config), "model"),
+            "addresstable_test": (read_jsonl("addresstable_test.jsonl", config), "model"),
             "synthetic_test_ai_layer": (load_synthetic("test", config), "model"),
             "synthetic_test_full_pipeline": (load_synthetic("test", config), "pipeline"),
         }
@@ -121,10 +123,11 @@ TEST_FIGURES = (
     ("nemotron_test", "public_test", "Public test set (3,000 Nemotron-PII documents)"),
     ("org_supplement_test", "org_supplement_test", "Team's ORG documents: 4 held-out templates (100 documents)"),
     ("fewnerd_test", "fewnerd_test", "Few-NERD test sentences (3,000)"),
+    ("addresstable_test", "addresstable_test", "AddressTable test documents (1,000; organisations and templates unseen)"),
     ("synthetic_test_ai_layer", "synthetic_test", "Synthetic test documents (40), AI model only"),
 )
 # First figure number for each comparison, so older comparisons keep their files.
-FIGURE_NUMBERS = {"v1_v2": 13, "v2_v3": 16}
+FIGURE_NUMBERS = {"v1_v2": 13, "v2_v3": 16, "v3_v4": 20}
 
 
 def save_test_figures(results: dict, config: dict) -> None:

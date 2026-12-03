@@ -11,18 +11,19 @@
     "B-ADDRESS",
     "I-ADDRESS"
   ],
-  "trained_at": "2026-11-29T17:09:22",
-  "training_minutes": 26.33,
+  "trained_at": "2026-11-30T00:25:07",
+  "training_minutes": 28.71,
   "device": "NVIDIA GeForce RTX 3050",
-  "train_documents": 40350,
+  "train_documents": 44350,
   "extra_train_files": [
     "data/processed/org_supplement_train.jsonl",
-    "data/processed/fewnerd_train_20000.jsonl"
+    "data/processed/fewnerd_train.jsonl",
+    "data/processed/addresstable_train.jsonl"
   ],
-  "extra_documents": 20350,
+  "extra_documents": 24350,
   "extra_train_repeat": 1,
   "validation_documents": 2000,
-  "train_windows": 51818,
+  "train_windows": 55818,
   "hyperparameters": {
     "max_length": 256,
     "stride": 32,
@@ -33,34 +34,34 @@
     "epochs": 3,
     "seed": 42
   },
-  "best_validation_f1": 0.9637,
+  "best_validation_f1": 0.9656,
   "history": [
     {
       "epoch": 1,
-      "train_loss": 0.06298,
-      "validation_loss": 0.01035,
-      "validation_precision": 0.94,
-      "validation_recall": 0.967,
-      "validation_f1": 0.9533,
-      "elapsed_minutes": 9.82
+      "train_loss": 0.06235,
+      "validation_loss": 0.00862,
+      "validation_precision": 0.9506,
+      "validation_recall": 0.959,
+      "validation_f1": 0.9548,
+      "elapsed_minutes": 9.73
     },
     {
       "epoch": 2,
-      "train_loss": 0.01522,
-      "validation_loss": 0.00643,
-      "validation_precision": 0.9547,
-      "validation_recall": 0.967,
-      "validation_f1": 0.9608,
-      "elapsed_minutes": 18.05
+      "train_loss": 0.01509,
+      "validation_loss": 0.0082,
+      "validation_precision": 0.9568,
+      "validation_recall": 0.9702,
+      "validation_f1": 0.9635,
+      "elapsed_minutes": 19.18
     },
     {
       "epoch": 3,
-      "train_loss": 0.00876,
-      "validation_loss": 0.00784,
-      "validation_precision": 0.9583,
-      "validation_recall": 0.9692,
-      "validation_f1": 0.9637,
-      "elapsed_minutes": 26.32
+      "train_loss": 0.00854,
+      "validation_loss": 0.00768,
+      "validation_precision": 0.9591,
+      "validation_recall": 0.9723,
+      "validation_f1": 0.9656,
+      "elapsed_minutes": 28.7
     }
   ],
   "versions": {
