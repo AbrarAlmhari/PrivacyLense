@@ -20,7 +20,7 @@ LIMITATIONS = [
     "Results are pattern-based and model-based and may contain errors (missed items and false alarms).",
     "PrivacyLens does not guarantee that a document is safe to share. Always review the result yourself.",
     "English text only. Text inside images and scanned PDFs is not analysed.",
-    "An ID_LIKE match is only a pattern match; it does not prove that a number is a real identifier.",
+    "An \"ID-like number\" is only a pattern match; it does not prove that the number is a real ID.",
     "The risk score is a project-defined indicator, not an official privacy standard.",
 ]
 

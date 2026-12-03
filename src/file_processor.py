@@ -302,12 +302,13 @@ def _load_pdf(file_bytes: bytes, file_name: str, limits: dict) -> LoadResult:
 
     if pages_without_text:
         result.warnings.append(
-            f"{pages_without_text} of {page_count} page(s) have no extractable text "
-            "(possibly scanned). Those pages were NOT analysed."
+            f"{pages_without_text} of {page_count} {'page' if page_count == 1 else 'pages'} "
+            f"{'has' if pages_without_text == 1 else 'have'} no extractable text (possibly scanned). "
+            f"{'That page was' if pages_without_text == 1 else 'Those pages were'} NOT analysed."
         )
     if image_count:
         result.warnings.append(
-            f"The PDF contains {image_count} image(s). Text inside images is NOT analysed."
+            f"The PDF contains {image_count} {'image' if image_count == 1 else 'images'}. Text inside images is NOT analysed."
         )
     return result
 

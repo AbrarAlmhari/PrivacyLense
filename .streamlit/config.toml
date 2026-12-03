@@ -1,9 +1,59 @@
+# PrivacyLens look: "Security Print". Colours, fonts and the reasons for them
+# are recorded in DESIGN.md; change them there and here together.
 [theme]
-primaryColor = "#1f6feb"
+base = "light"                      # used on laptops and projectors in daylight
+primaryColor = "#2e6e70"            # teal security ink: actions, focus, selected tab
+backgroundColor = "#f5f6f2"         # pale stone ground
+secondaryBackgroundColor = "#eceee8"
+textColor = "#15233f"               # navy ink
+linkColor = "#2e6e70"
+borderColor = "#7d847b"             # widget borders: at least 3:1 on both grounds
+baseRadius = "4px"
+font = "Public Sans, sans-serif"
+# Type roles: page title (h1), section (h2), subsection (h3). Headings carry the
+# right level for screen readers; these sizes keep the visual steps clear.
+headingFontSizes = ["2.5rem", "1.75rem", "1.25rem", "1.1rem", "1rem", "0.875rem"]
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+chartCategoricalColors = ["#15233f", "#2e6e70", "#a8506a", "#7d847b"]
+# Info and success notices in the teal ink instead of Streamlit's default blue
+# and green (7.7:1 text contrast). Warning yellow and error red stay as they are.
+blueColor = "#2e6e70"
+blueBackgroundColor = "#e4eeec"
+blueTextColor = "#1f4f51"
+greenColor = "#2e6e70"
+greenBackgroundColor = "#e4eeec"
+greenTextColor = "#1f4f51"
+
+# Public Sans is served by the app itself (static/fonts), so nothing is fetched
+# from Google or anywhere else while the app runs.
+[[theme.fontFaces]]
+family = "Public Sans"
+url = "app/static/fonts/public-sans-latin.woff2"
+weight = "100 900"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "Public Sans"
+url = "app/static/fonts/public-sans-latin-ext.woff2"
+weight = "100 900"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[theme.sidebar]
+backgroundColor = "#eceee8"
 
 [server]
 maxUploadSize = 20
 headless = true
+enableStaticServing = true          # serves static/fonts only
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Hide Streamlit's "Deploy" button and developer menu. In an app that promises
+# "nothing is uploaded", a Deploy button reads like a cloud action.
+toolbarMode = "minimal"
+# No "Download as CSV" button or clipboard copy on the result tables: they hold
+# the sensitive text itself. The only exports are the ones on the Export tab,
+# where the scan report leaves that text out by default.
+disableDataExport = true

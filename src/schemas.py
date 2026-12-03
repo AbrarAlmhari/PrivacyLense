@@ -18,6 +18,11 @@ NER_CATEGORIES = ("PERSON", "ORG", "LOCATION", "ADDRESS")
 
 ALL_CATEGORIES = REGEX_CATEGORIES + NER_CATEGORIES
 
+# A category the scan never produces: the user picks it when they add an item by
+# hand that fits none of the others (a date, a case number, ...). It is not part
+# of ALL_CATEGORIES, so evaluation and risk weights are unchanged.
+MANUAL_CATEGORIES = ("OTHER",)
+
 
 @dataclass
 class Detection:
@@ -29,7 +34,7 @@ class Detection:
     """
 
     id: str  # unique, e.g. "r-0012" (regex) or "n-0003" (NER)
-    category: str  # one of ALL_CATEGORIES
+    category: str  # one of ALL_CATEGORIES, or MANUAL_CATEGORIES for items added by hand
     text: str  # matched string
     start: int  # character offset (inclusive)
     end: int  # character offset (exclusive)

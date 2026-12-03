@@ -98,7 +98,7 @@ For GPU training install the CUDA build of PyTorch first:
 1. **Start here:** read [`docs/pdf/1_PrivacyLens_Project_Record.pdf`](docs/pdf/1_PrivacyLens_Project_Record.pdf)
    (what was built and why) and [`docs/pdf/3_PrivacyLens_Weak_Points_and_Improvements.pdf`](docs/pdf/3_PrivacyLens_Weak_Points_and_Improvements.pdf)
    (what to improve, in a suggested order).
-2. **Before and after every change:** run `python -m pytest`. All 150 tests must pass, and none
+2. **Before and after every change:** run `python -m pytest`. All 160 tests must pass, and none
    should be skipped (a skip means the model is missing).
 3. **Changing the model or the rules:** tune only on the validation split and `data/synthetic/dev`,
    never on the test data. Re-run `scripts/04_evaluate.py` and record what you changed and why in
@@ -153,7 +153,7 @@ Then run the tests:
 pytest
 ```
 
-150 tests cover every module. Tests that need the trained model are skipped automatically if it is missing.
+160 tests cover every module. Tests that need the trained model are skipped automatically if it is missing.
 
 ---
 
@@ -176,7 +176,7 @@ pytest
  report_generator.py scan summary (JSON / CSV, no sensitive strings by default)
         |
         v
- app.py (Streamlit)  Input -> Detections -> Risk summary -> Review & redact -> Export
+ app.py (Streamlit)  Input -> Review & redact -> Risk summary -> Export
 ```
 
 **The canonical text rule.** All cleaning that changes the text length happens once, in the loader.
@@ -229,6 +229,7 @@ PrivacyLens/
 │   ├── risk_analyzer.py        merge, repeated-name propagation, risk score
 │   ├── redactor.py             text redaction, true PDF redaction, verification
 │   ├── report_generator.py     scan summary (JSON / CSV)
+│   ├── manual.py               items the user adds by hand (text the scan missed)
 │   ├── pipeline.py             scan(): the whole workflow in one function
 │   ├── visualization.py        all charts
 │   ├── data_preparation.py     dataset pipeline (8 workflow steps)
@@ -244,7 +245,7 @@ PrivacyLens/
 │                               08_check_ai4privacy, 09_prepare_addresstable,
 │                               10_prepare_nemotron_extra,
 │                               build_pdf_docs
-├── tests/                      150 pytest tests
+├── tests/                      160 pytest tests
 ├── data/
 │   ├── samples/                fictional sample files for the app
 │   ├── synthetic/              60 fictional evaluation documents (dev / test)
@@ -258,6 +259,7 @@ PrivacyLens/
 │   ├── metrics/                data summary, training history, evaluation results, error tables
 │   ├── logs/                   logs of the training and evaluation runs
 │   └── screenshots/            screenshots of the app
+├── static/                     the app's font (Public Sans, OFL licence) and logo
 ├── docs/                       project log, code guide, model card, report draft
 ├── AI_USAGE_REPORT.md
 ├── requirements.txt

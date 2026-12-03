@@ -178,7 +178,7 @@ risk:
 # -------------------------------------------------------------------- Redaction
 redaction:
   placeholder: "[REDACTED-{category}]"
-  pdf_show_labels: true           # print the category name on the black bar
+  pdf_show_labels: false          # print the category name on the black bar (off: the bar says nothing about what it hides)
   propagate_repeated_names: true  # also redact exact repeats of detected names
 
 # ------------------------------------------------------------------ Evaluation

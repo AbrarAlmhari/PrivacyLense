@@ -55,7 +55,7 @@ def merge_detections(
     merged.sort(key=lambda d: d.start)
     if dropped and notes is not None:
         notes.append(
-            f"{dropped} overlapping detection(s) were removed "
+            f"{dropped} overlapping {'detection was' if dropped == 1 else 'detections were'} removed "
             "(regex results take priority over NER results on the same text)."
         )
     logger.info("Merged detections: %d kept, %d dropped as overlaps", len(merged), dropped)
@@ -102,7 +102,10 @@ def propagate_detections(
             )
 
     if added and notes is not None:
-        notes.append(f"{len(added)} repeated occurrence(s) of already-detected names were added.")
+        notes.append(
+            f"{len(added)} repeated {'occurrence' if len(added) == 1 else 'occurrences'} of already-detected names "
+            f"{'was' if len(added) == 1 else 'were'} added."
+        )
     return sorted(detections + added, key=lambda d: d.start)
 
 

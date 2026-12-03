@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="t">
+  <title id="t">PrivacyLens</title>
+  <circle cx="24" cy="24" r="20.25" fill="#f5f6f2" stroke="#15233f" stroke-width="3.5"/>
+  <rect x="12" y="14.25" width="19" height="3" fill="#2e6e70"/>
+  <rect x="9.5" y="20.5" width="29" height="7" rx="0.75" fill="#111111"/>
+  <rect x="12" y="30.75" width="14" height="3" fill="#a8506a"/>
+</svg>
