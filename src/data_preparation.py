@@ -377,3 +377,44 @@ def run_pipeline(config: dict) -> dict:
     splits = transform(cleaned, config)                             # 6. Transform
     export(splits, config)                                          # 7. Export
     return summarize(validation_report, cleaning_report, stats, splits, figures, config)  # 8. Summary
+
+
+def extra_training_sample(config: dict, size: int, file_name: str = "nemotron_extra_train.jsonl") -> dict:
+    """Write ``size`` more Nemotron-PII training documents that the current splits do not touch.
+
+    The normal train / validation / test files stay exactly as they are. The extra
+    documents come from the dataset's train file, and their ``uid`` is not used by any
+    training or validation document, so neither a document nor its other-language
+    "sister" version is repeated. One version per ``uid`` is taken, for variety.
+    """
+    raw = load_raw(config)
+    validated, _ = validate(raw)
+    cleaned, _ = clean(validated, config)
+    splits = transform(cleaned, config)
+    used = set(splits["train"]["uid"]) | set(splits["validation"]["uid"])
+
+    pool = cleaned[cleaned["split"] == "train"].sample(frac=1.0, random_state=config["data"]["seed"])
+    pool = pool[~pool["uid"].isin(used)].drop_duplicates(subset="uid")
+    if len(pool) < size:
+        raise DataError(f"Only {len(pool)} unused documents are available, {size} were requested.")
+    chosen = pool.iloc[:size].copy()
+    label_map = config["data"]["label_map"]
+    regex_label_map = config["data"].get("regex_label_map", {})
+    chosen["entities"] = [map_spans_to_entities(t, s, label_map) for t, s in zip(chosen["text"], chosen["span_list"])]
+    chosen["regex_entities"] = [map_spans_to_entities(t, s, regex_label_map) for t, s in zip(chosen["text"], chosen["span_list"])]
+    columns = ["uid", "domain", "document_type", "document_format", "locale", "text", "entities", "regex_entities"]
+    path = resolve_path(config["data"]["processed_dir"]) / file_name
+    chosen[columns].reset_index(drop=True).to_json(path, orient="records", lines=True, force_ascii=False)
+    counts = Counter(entity["label"] for entities in chosen["entities"] for entity in entities)
+    summary = {
+        "file": file_name,
+        "documents": int(len(chosen)),
+        "unused_uids_available": int(len(pool)),
+        "uids_in_current_train_and_validation": len(used),
+        "locales": {key: int(value) for key, value in chosen["locale"].value_counts().items()},
+        "entities": dict(counts.most_common()),
+    }
+    with open(resolve_path(config["evaluation"]["metrics_dir"]) / "nemotron_extra_summary.json", "w", encoding="utf-8") as file:
+        json.dump(summary, file, indent=2)
+    logger.info("Exported %d extra Nemotron-PII training documents to %s", len(chosen), path)
+    return summary

@@ -8,7 +8,6 @@ venv/
 # Raw dataset (about 300 MB, two files over GitHub's 100 MB limit).
 # Download it again with: python scripts/01_prepare_data.py
 data/raw/
-
 # The trained model IS committed: models/privacylens-ner/model.safetensors
 # is stored with Git LFS (see .gitattributes).
 # Local copies of older models and training experiments are not

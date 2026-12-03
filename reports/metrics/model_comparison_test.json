@@ -2,362 +2,8 @@
   "stage": "test",
   "min_confidence": 0.5,
   "models": {
-    "v3": {
-      "folder": "models/privacylens-ner",
-      "nemotron_test": {
-        "documents": 3000,
-        "per_category": {
-          "PERSON": {
-            "precision": 0.9792,
-            "recall": 0.9792,
-            "f1": 0.9792,
-            "true_positives": 2875,
-            "false_positives": 61,
-            "false_negatives": 61,
-            "support": 2936
-          },
-          "ORG": {
-            "precision": 0.9002,
-            "recall": 0.9304,
-            "f1": 0.915,
-            "true_positives": 1551,
-            "false_positives": 172,
-            "false_negatives": 116,
-            "support": 1667
-          },
-          "LOCATION": {
-            "precision": 0.9515,
-            "recall": 0.9566,
-            "f1": 0.9541,
-            "true_positives": 1787,
-            "false_positives": 91,
-            "false_negatives": 81,
-            "support": 1868
-          },
-          "ADDRESS": {
-            "precision": 0.9747,
-            "recall": 0.9726,
-            "f1": 0.9737,
-            "true_positives": 462,
-            "false_positives": 12,
-            "false_negatives": 13,
-            "support": 475
-          }
-        },
-        "overall": {
-          "precision": 0.9521,
-          "recall": 0.961,
-          "f1": 0.9565,
-          "true_positives": 6675,
-          "false_positives": 336,
-          "false_negatives": 271,
-          "support": 6946
-        },
-        "macro_f1": 0.9555
-      },
-      "org_supplement_test": {
-        "documents": 100,
-        "per_category": {
-          "PERSON": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 50,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 50
-          },
-          "ORG": {
-            "precision": 0.9856,
-            "recall": 0.9927,
-            "f1": 0.9891,
-            "true_positives": 273,
-            "false_positives": 4,
-            "false_negatives": 2,
-            "support": 275
-          },
-          "LOCATION": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 50,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 50
-          },
-          "ADDRESS": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
-            "true_positives": 0,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 0
-          }
-        },
-        "overall": {
-          "precision": 0.9894,
-          "recall": 0.9947,
-          "f1": 0.992,
-          "true_positives": 373,
-          "false_positives": 4,
-          "false_negatives": 2,
-          "support": 375
-        },
-        "macro_f1": 0.9964
-      },
-      "fewnerd_test": {
-        "documents": 3000,
-        "per_category": {
-          "PERSON": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
-            "true_positives": 0,
-            "false_positives": 3,
-            "false_negatives": 0,
-            "support": 0
-          },
-          "ORG": {
-            "precision": 0.5999,
-            "recall": 0.8137,
-            "f1": 0.6906,
-            "true_positives": 1000,
-            "false_positives": 667,
-            "false_negatives": 229,
-            "support": 1229
-          },
-          "LOCATION": {
-            "precision": 0.8343,
-            "recall": 0.7987,
-            "f1": 0.8161,
-            "true_positives": 1274,
-            "false_positives": 253,
-            "false_negatives": 321,
-            "support": 1595
-          },
-          "ADDRESS": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
-            "true_positives": 0,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 0
-          }
-        },
-        "overall": {
-          "precision": 0.7113,
-          "recall": 0.8052,
-          "f1": 0.7554,
-          "true_positives": 2274,
-          "false_positives": 923,
-          "false_negatives": 550,
-          "support": 2824
-        },
-        "macro_f1": 0.7533
-      },
-      "addresstable_test": {
-        "documents": 1000,
-        "per_category": {
-          "PERSON": {
-            "precision": 0.841,
-            "recall": 0.6218,
-            "f1": 0.715,
-            "true_positives": 365,
-            "false_positives": 69,
-            "false_negatives": 222,
-            "support": 587
-          },
-          "ORG": {
-            "precision": 0.7429,
-            "recall": 0.682,
-            "f1": 0.7112,
-            "true_positives": 682,
-            "false_positives": 236,
-            "false_negatives": 318,
-            "support": 1000
-          },
-          "LOCATION": {
-            "precision": 0.9278,
-            "recall": 0.9098,
-            "f1": 0.9187,
-            "true_positives": 1453,
-            "false_positives": 113,
-            "false_negatives": 144,
-            "support": 1597
-          },
-          "ADDRESS": {
-            "precision": 0.6591,
-            "recall": 0.549,
-            "f1": 0.599,
-            "true_positives": 437,
-            "false_positives": 226,
-            "false_negatives": 359,
-            "support": 796
-          }
-        },
-        "overall": {
-          "precision": 0.8202,
-          "recall": 0.7379,
-          "f1": 0.7769,
-          "true_positives": 2937,
-          "false_positives": 644,
-          "false_negatives": 1043,
-          "support": 3980
-        },
-        "macro_f1": 0.736
-      },
-      "synthetic_test_ai_layer": {
-        "documents": 40,
-        "per_category": {
-          "PERSON": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 98,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 98
-          },
-          "ORG": {
-            "precision": 0.8684,
-            "recall": 0.7857,
-            "f1": 0.825,
-            "true_positives": 33,
-            "false_positives": 5,
-            "false_negatives": 9,
-            "support": 42
-          },
-          "LOCATION": {
-            "precision": 0.8837,
-            "recall": 1.0,
-            "f1": 0.9383,
-            "true_positives": 38,
-            "false_positives": 5,
-            "false_negatives": 0,
-            "support": 38
-          },
-          "ADDRESS": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 17,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 17
-          }
-        },
-        "overall": {
-          "precision": 0.949,
-          "recall": 0.9538,
-          "f1": 0.9514,
-          "true_positives": 186,
-          "false_positives": 10,
-          "false_negatives": 9,
-          "support": 195
-        },
-        "macro_f1": 0.9408
-      },
-      "synthetic_test_full_pipeline": {
-        "documents": 40,
-        "per_category": {
-          "EMAIL": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 39,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 39
-          },
-          "PHONE": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 33,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 33
-          },
-          "ID_LIKE": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 14,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 14
-          },
-          "CREDIT_CARD": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 7,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 7
-          },
-          "IBAN": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 9,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 9
-          },
-          "PERSON": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 98,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 98
-          },
-          "ORG": {
-            "precision": 0.8684,
-            "recall": 0.7857,
-            "f1": 0.825,
-            "true_positives": 33,
-            "false_positives": 5,
-            "false_negatives": 9,
-            "support": 42
-          },
-          "LOCATION": {
-            "precision": 0.8837,
-            "recall": 1.0,
-            "f1": 0.9383,
-            "true_positives": 38,
-            "false_positives": 5,
-            "false_negatives": 0,
-            "support": 38
-          },
-          "ADDRESS": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "true_positives": 17,
-            "false_positives": 0,
-            "false_negatives": 0,
-            "support": 17
-          }
-        },
-        "overall": {
-          "precision": 0.9664,
-          "recall": 0.9697,
-          "f1": 0.9681,
-          "true_positives": 288,
-          "false_positives": 10,
-          "false_negatives": 9,
-          "support": 297
-        },
-        "macro_f1": 0.9737
-      }
-    },
     "v4": {
-      "folder": "models/experiments/v4_at4k",
+      "folder": "models/privacylens-ner",
       "nemotron_test": {
         "documents": 3000,
         "per_category": {
@@ -708,6 +354,360 @@
           "support": 297
         },
         "macro_f1": 0.9923
+      }
+    },
+    "v5": {
+      "folder": "models/experiments/v5_nem40k",
+      "nemotron_test": {
+        "documents": 3000,
+        "per_category": {
+          "PERSON": {
+            "precision": 0.9884,
+            "recall": 0.9847,
+            "f1": 0.9865,
+            "true_positives": 2891,
+            "false_positives": 34,
+            "false_negatives": 45,
+            "support": 2936
+          },
+          "ORG": {
+            "precision": 0.9236,
+            "recall": 0.9424,
+            "f1": 0.9329,
+            "true_positives": 1571,
+            "false_positives": 130,
+            "false_negatives": 96,
+            "support": 1667
+          },
+          "LOCATION": {
+            "precision": 0.9574,
+            "recall": 0.9631,
+            "f1": 0.9602,
+            "true_positives": 1799,
+            "false_positives": 80,
+            "false_negatives": 69,
+            "support": 1868
+          },
+          "ADDRESS": {
+            "precision": 0.9852,
+            "recall": 0.9811,
+            "f1": 0.9831,
+            "true_positives": 466,
+            "false_positives": 7,
+            "false_negatives": 9,
+            "support": 475
+          }
+        },
+        "overall": {
+          "precision": 0.964,
+          "recall": 0.9685,
+          "f1": 0.9662,
+          "true_positives": 6727,
+          "false_positives": 251,
+          "false_negatives": 219,
+          "support": 6946
+        },
+        "macro_f1": 0.9657
+      },
+      "org_supplement_test": {
+        "documents": 100,
+        "per_category": {
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 50,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 50
+          },
+          "ORG": {
+            "precision": 0.9709,
+            "recall": 0.9709,
+            "f1": 0.9709,
+            "true_positives": 267,
+            "false_positives": 8,
+            "false_negatives": 8,
+            "support": 275
+          },
+          "LOCATION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 50,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 50
+          },
+          "ADDRESS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          }
+        },
+        "overall": {
+          "precision": 0.9787,
+          "recall": 0.9787,
+          "f1": 0.9787,
+          "true_positives": 367,
+          "false_positives": 8,
+          "false_negatives": 8,
+          "support": 375
+        },
+        "macro_f1": 0.9903
+      },
+      "fewnerd_test": {
+        "documents": 3000,
+        "per_category": {
+          "PERSON": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "ORG": {
+            "precision": 0.5817,
+            "recall": 0.8137,
+            "f1": 0.6784,
+            "true_positives": 1000,
+            "false_positives": 719,
+            "false_negatives": 229,
+            "support": 1229
+          },
+          "LOCATION": {
+            "precision": 0.8388,
+            "recall": 0.7925,
+            "f1": 0.815,
+            "true_positives": 1264,
+            "false_positives": 243,
+            "false_negatives": 331,
+            "support": 1595
+          },
+          "ADDRESS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          }
+        },
+        "overall": {
+          "precision": 0.7016,
+          "recall": 0.8017,
+          "f1": 0.7483,
+          "true_positives": 2264,
+          "false_positives": 963,
+          "false_negatives": 560,
+          "support": 2824
+        },
+        "macro_f1": 0.7467
+      },
+      "addresstable_test": {
+        "documents": 1000,
+        "per_category": {
+          "PERSON": {
+            "precision": 0.9497,
+            "recall": 0.9012,
+            "f1": 0.9248,
+            "true_positives": 529,
+            "false_positives": 28,
+            "false_negatives": 58,
+            "support": 587
+          },
+          "ORG": {
+            "precision": 0.8925,
+            "recall": 0.922,
+            "f1": 0.907,
+            "true_positives": 922,
+            "false_positives": 111,
+            "false_negatives": 78,
+            "support": 1000
+          },
+          "LOCATION": {
+            "precision": 0.9814,
+            "recall": 0.9599,
+            "f1": 0.9706,
+            "true_positives": 1533,
+            "false_positives": 29,
+            "false_negatives": 64,
+            "support": 1597
+          },
+          "ADDRESS": {
+            "precision": 0.8513,
+            "recall": 0.7048,
+            "f1": 0.7711,
+            "true_positives": 561,
+            "false_positives": 98,
+            "false_negatives": 235,
+            "support": 796
+          }
+        },
+        "overall": {
+          "precision": 0.9302,
+          "recall": 0.8907,
+          "f1": 0.91,
+          "true_positives": 3545,
+          "false_positives": 266,
+          "false_negatives": 435,
+          "support": 3980
+        },
+        "macro_f1": 0.8934
+      },
+      "synthetic_test_ai_layer": {
+        "documents": 40,
+        "per_category": {
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 98,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 98
+          },
+          "ORG": {
+            "precision": 0.9512,
+            "recall": 0.9286,
+            "f1": 0.9398,
+            "true_positives": 39,
+            "false_positives": 2,
+            "false_negatives": 3,
+            "support": 42
+          },
+          "LOCATION": {
+            "precision": 0.9048,
+            "recall": 1.0,
+            "f1": 0.95,
+            "true_positives": 38,
+            "false_positives": 4,
+            "false_negatives": 0,
+            "support": 38
+          },
+          "ADDRESS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 17,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 17
+          }
+        },
+        "overall": {
+          "precision": 0.9697,
+          "recall": 0.9846,
+          "f1": 0.9771,
+          "true_positives": 192,
+          "false_positives": 6,
+          "false_negatives": 3,
+          "support": 195
+        },
+        "macro_f1": 0.9725
+      },
+      "synthetic_test_full_pipeline": {
+        "documents": 40,
+        "per_category": {
+          "EMAIL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 39,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 39
+          },
+          "PHONE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 33,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 33
+          },
+          "ID_LIKE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 14,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 14
+          },
+          "CREDIT_CARD": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 7,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 7
+          },
+          "IBAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 9,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 9
+          },
+          "PERSON": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 98,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 98
+          },
+          "ORG": {
+            "precision": 0.9512,
+            "recall": 0.9286,
+            "f1": 0.9398,
+            "true_positives": 39,
+            "false_positives": 2,
+            "false_negatives": 3,
+            "support": 42
+          },
+          "LOCATION": {
+            "precision": 0.9048,
+            "recall": 1.0,
+            "f1": 0.95,
+            "true_positives": 38,
+            "false_positives": 4,
+            "false_negatives": 0,
+            "support": 38
+          },
+          "ADDRESS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 17,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 17
+          }
+        },
+        "overall": {
+          "precision": 0.98,
+          "recall": 0.9899,
+          "f1": 0.9849,
+          "true_positives": 294,
+          "false_positives": 6,
+          "false_negatives": 3,
+          "support": 297
+        },
+        "macro_f1": 0.9878
       }
     }
   }

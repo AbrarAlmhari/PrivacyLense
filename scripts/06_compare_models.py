@@ -127,7 +127,7 @@ TEST_FIGURES = (
     ("synthetic_test_ai_layer", "synthetic_test", "Synthetic test documents (40), AI model only"),
 )
 # First figure number for each comparison, so older comparisons keep their files.
-FIGURE_NUMBERS = {"v1_v2": 13, "v2_v3": 16, "v3_v4": 20}
+FIGURE_NUMBERS = {"v1_v2": 13, "v2_v3": 16, "v3_v4": 20, "v4_v5": 25}
 
 
 def save_test_figures(results: dict, config: dict) -> None:

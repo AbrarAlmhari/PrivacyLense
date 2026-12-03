@@ -1,0 +1,16 @@
+{
+  "file": "nemotron_extra_train.jsonl",
+  "documents": 20000,
+  "unused_uids_available": 30390,
+  "uids_in_current_train_and_validation": 19610,
+  "locales": {
+    "intl": 10075,
+    "us": 9925
+  },
+  "entities": {
+    "ORG": 16967,
+    "LOCATION": 14355,
+    "PERSON": 13573,
+    "ADDRESS": 3260
+  }
+}
