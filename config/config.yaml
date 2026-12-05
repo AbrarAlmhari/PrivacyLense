@@ -71,7 +71,7 @@ addresstable:
   validation_documents: 500
   test_documents: 1000
 
-# ---------------------------------------- Extra ORG documents made by the team
+# ---------------------------------------- Extra ORG documents 
 # 500 short business documents (20 templates x 25 sets of company names) that
 # were written to teach the model more company names. See docs/DATASET_UPDATE.md.
 org_supplement:

@@ -14,7 +14,7 @@ by the team members themselves before submission.**
 
 | Tool | Version / model | Used for |
 |---|---|---|
-| Claude Code (Anthropic), desktop app | Claude Opus 5.5 | UI improvment, debugging, writing some of the tests; organizing the documentation |
+| Claude Code (Anthropic), desktop app | Claude Opus 5.5 | UI improvment, debugging, writing some of the tests, suggested shortcuts and best practices; organizing the documentation |
 | Claude Code (Anthropic), desktop app, with the "impeccable" design skill | Claude Opus 5.5 | Reviewing and redesigning the app's interface: design reviews, the colour scheme, font, accessibility and phone fixes |
 | ChatGPT (OpenAI) | `GPT-6` | Guidance and explanation of some of the concepts and methods; planning |
 
@@ -118,6 +118,8 @@ Mainly used for coding, debugging, UI improvements, testing, and documentation.
    I want the documentation to explain the overall architecture, what each module in `src/` does, how the datasets are prepared, how the model is trained, how the detection pipeline works and how the final redaction is performed.
 
    Please also check that the commands, filenames and configuration references are consistent with the actual repository. Don't invent features or claim that something is supported if the code doesn't implement it. Keep the explanations understandable for someone who knows basic Python but isn't familiar with every library used in the project."
+8. 
+   Configuration file (config.yaml): The use of a YAML configuration file was suggested by Claude. This pattern was not covered in course slides. Claude explained that separating adjustable settings (model name, epochs, batch size, file paths) from the Python code into a dedicated config file is a standard software engineering practice, and that the project rubric's requirement for "a configuration file" is best satisfied this way. The team adopted this approach based on that explanation. The file itself (config/config.yaml) and the loader (src/config.py) were written with Claude's guidance.
 
 ---
 

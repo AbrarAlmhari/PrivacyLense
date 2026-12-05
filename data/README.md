@@ -9,7 +9,7 @@ organisations (AddressTable).
 | `raw/nemotron_pii/` | Original dataset files (`train.parquet`, `test.parquet`, about 300 MB) | no | `scripts/01_prepare_data.py` (download) |
 | `processed/` | Cleaned and mapped documents: `train.jsonl` (20,000), `validation.jsonl` (2,000), `test.jsonl` (3,000), 33 MB | yes | `scripts/01_prepare_data.py` |
 | `processed/nemotron_extra_train.jsonl` | 20,000 more Nemotron-PII training documents (one per `uid`, none shared with train, validation or test), used since model version 5, 27 MB. Licence CC BY 4.0 | yes | `scripts/10_prepare_nemotron_extra.py` |
-| `extra/org_supplement_raw.jsonl` | The team's 500 extra business documents with company names (source file, only `ORG` labelled) | yes | the team (see `docs/DATASET_UPDATE.md`) |
+| `extra/org_supplement_raw.jsonl` | 500 extra business documents with company names (source file, only `ORG` labelled) | yes | (see `docs/DATASET_UPDATE.md`) |
 | `raw/fewnerd/` | Few-NERD "supervised" files (`train.parquet`, `validation.parquet`, `test.parquet`, 24 MB) | no | downloaded from https://huggingface.co/datasets/DFKI-SLT/few-nerd |
 | `processed/fewnerd_*.jsonl` | Few-NERD sentences without people, mapped to ORG / LOCATION: train 20,000, validation 2,000, test 3,000. **Licence CC BY-SA 4.0** (derived from Few-NERD) | yes | `scripts/07_prepare_fewnerd.py` |
 | `raw/addresstable/` | AddressTable CSV files of 7 organisation types (clean and web version) and `ATTRIBUTION.md`, 54 MB | no | `scripts/09_prepare_addresstable.py --download` (from https://zenodo.org/records/23867804) |

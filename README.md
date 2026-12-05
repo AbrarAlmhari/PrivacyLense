@@ -12,7 +12,7 @@ lets you choose what to hide, and exports a sanitized text file and a **truly re
 | **AI task** | Named Entity Recognition (token classification) with a transformer we fine-tuned ourselves |
 | **Detects with AI** | `PERSON`, `ORG`, `LOCATION`, `ADDRESS` |
 | **Detects with rules** | `EMAIL`, `PHONE` (incl. Saudi formats), `ID_LIKE`, `CREDIT_CARD`, `IBAN` |
-| **Dataset** | [NVIDIA Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) (CC BY 4.0, fully synthetic) + 500 fictional ORG documents written by the team + [Few-NERD](https://huggingface.co/datasets/DFKI-SLT/few-nerd) sentences without people (CC BY-SA 4.0) |
+| **Dataset** | [NVIDIA Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) (CC BY 4.0, fully synthetic) + 500 fictional ORG documents + [Few-NERD](https://huggingface.co/datasets/DFKI-SLT/few-nerd) sentences without people (CC BY-SA 4.0) |
 | **Base model** | [distilbert-base-cased](https://huggingface.co/distilbert/distilbert-base-cased) (Apache 2.0) |
 | **Interface** | Streamlit |
 | **Language** | English (Arabic is future work; Arabic-Indic digits are supported in the rules) |
@@ -27,8 +27,7 @@ lets you choose what to hide, and exports a sanitized text file and a **truly re
 All numbers are produced by `scripts/04_evaluate.py` and stored in `reports/metrics/`.
 Entity-level scores are **strict**: a prediction counts only if the category and both boundaries match exactly.
 
-The model is **version 5** (30 November 2026): trained on 40,000 Nemotron-PII documents, 350 of the
-team's own business documents, 20,000 Few-NERD Wikipedia sentences with organisations of every kind
+The model is **version 5** (30 November 2026): trained on 40,000 Nemotron-PII documents, 350 of business documents, 20,000 Few-NERD Wikipedia sentences with organisations of every kind
 (universities, ministries, hospitals, media), and 4,000 documents with real names and addresses of
 public organisations (AddressTable). Every dataset and its numbers:
 [`docs/DATASETS.md`](docs/DATASETS.md).
@@ -54,7 +53,7 @@ Version 5 is better than version 4 on Nemotron-PII but a little worse on the oth
 
 **Few-NERD test** (3,000 Wikipedia sentences): ORG F1 **0.68** (version 3: 0.69; version 2: 0.26).
 **AddressTable test** (1,000 documents, organisations never seen in training): ORG F1 **0.93**, ADDRESS F1 **0.83** (version 3: 0.71 and 0.60).
-**The team's ORG documents** (100 documents from 4 unseen templates): ORG F1 **0.99** (optimistic, see the register).
+**ORG documents** (100 documents from 4 unseen templates): ORG F1 **0.99** (optimistic, see the register).
 
 ---
 
@@ -119,7 +118,7 @@ What is in the repository and what is not:
 | `models/privacylens-ner/` (trained model) | yes, weight file through Git LFS |
 | `models/archive/`, `models/experiments/` (local copies of older and trial models) | no: older versions are in the Git history |
 | `data/processed/` (the 20,000 / 2,000 / 3,000 prepared documents, 33 MB, plus the 350 / 50 / 100 ORG supplement documents) | yes |
-| `data/extra/` (the team's 500 extra ORG documents, source file) | yes |
+| `data/extra/` (500 extra ORG documents, source file) | yes |
 | `data/processed/fewnerd_*.jsonl` (20,000 / 2,000 / 3,000 Few-NERD sentences, 10 MB, licence CC BY-SA 4.0) | yes |
 | `data/raw/fewnerd/` (Few-NERD source files, 24 MB) | no: download from Hugging Face (see `docs/DATASETS.md`) |
 | `data/synthetic/`, `data/gold/`, `data/samples/` | yes |
@@ -141,7 +140,7 @@ python scripts/03_make_synthetic_docs.py # fictional evaluation documents + samp
 python scripts/04_evaluate.py            # metrics, figures and error-analysis tables                  (~3 min)
 ```
 
-The model in the repository (version 5) was also trained on the team's extra ORG documents, on
+The model in the repository (version 5) was also trained on extra ORG documents, on
 Few-NERD and AddressTable, and on 20,000 more Nemotron-PII documents. To rebuild that data, run `python scripts/05_prepare_org_supplement.py`,
 `python scripts/07_prepare_fewnerd.py` (it needs the Few-NERD files in `data/raw/fewnerd/`) and
 `python scripts/09_prepare_addresstable.py --download` and `python scripts/10_prepare_nemotron_extra.py` after step 1 and before step 2. `python scripts/06_compare_models.py` compares model folders on the same
@@ -233,7 +232,7 @@ PrivacyLens/
 │   ├── pipeline.py             scan(): the whole workflow in one function
 │   ├── visualization.py        all charts
 │   ├── data_preparation.py     dataset pipeline (8 workflow steps)
-│   ├── org_supplement.py       pipeline for the team's 500 extra ORG documents
+│   ├── org_supplement.py       pipeline for the 500 extra ORG documents
 │   ├── fewnerd.py              pipeline for Few-NERD sentences (organisations, places)
 │   ├── ai4privacy.py           check of the ai4privacy dataset (not used for training)
 │   ├── addresstable.py         pipeline for AddressTable (real organisation names and addresses)
@@ -250,7 +249,7 @@ PrivacyLens/
 │   ├── samples/                fictional sample files for the app
 │   ├── synthetic/              60 fictional evaluation documents (dev / test)
 │   ├── gold/                   gold labels for the synthetic documents
-│   ├── extra/                  the team's 500 extra ORG documents (source file)
+│   ├── extra/                  500 extra ORG documents (source file)
 │   ├── processed/              prepared datasets (created by scripts 01, 05 and 07)
 │   ├── raw/                    original dataset files (not committed, downloaded by script 01)
 ├── models/                     fine-tuned model (weights stored with Git LFS, created by script 02)
@@ -308,7 +307,7 @@ PrivacyLens/
 | Resource | Use in this project | License |
 |---|---|---|
 | [nvidia/Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) | Training, validation and test data | CC BY 4.0 |
-| The team's 500 ORG documents (`data/extra/`) | Extra training data for company names (350), validation (50), test (100) | Part of the project (fictional) |
+| 500 ORG documents (`data/extra/`) | Extra training data for company names (350), validation (50), test (100) | Part of the project (fictional) |
 | [DFKI-SLT/few-nerd](https://huggingface.co/datasets/DFKI-SLT/few-nerd) | Organisations and places from Wikipedia sentences without people: train 20,000, validation 2,000, test 3,000 | CC BY-SA 4.0 (our derived files too) |
 | [distilbert-base-cased](https://huggingface.co/distilbert/distilbert-base-cased) | Pretrained model that we fine-tuned | Apache 2.0 |
 | [dslim/distilbert-NER](https://huggingface.co/dslim/distilbert-NER) | Baseline for comparison and fallback model | Apache 2.0 |
@@ -331,7 +330,7 @@ PDF versions (built with `python scripts/build_pdf_docs.py`):
 - [`docs/pdf/1_PrivacyLens_Project_Record.pdf`](docs/pdf/1_PrivacyLens_Project_Record.pdf) - the complete record: overview, data sources, project log, code guide, model card
 - [`docs/pdf/2_PrivacyLens_How_To_Run.pdf`](docs/pdf/2_PrivacyLens_How_To_Run.pdf) - installing, starting and using the app, with screenshots
 - [`docs/pdf/3_PrivacyLens_Weak_Points_and_Improvements.pdf`](docs/pdf/3_PrivacyLens_Weak_Points_and_Improvements.pdf) - known limits and what to improve next
-- [`docs/pdf/4_PrivacyLens_Dataset_Update.pdf`](docs/pdf/4_PrivacyLens_Dataset_Update.pdf) - the team's extra ORG dataset: assessment, processing, retraining and results (version 2)
+- [`docs/pdf/4_PrivacyLens_Dataset_Update.pdf`](docs/pdf/4_PrivacyLens_Dataset_Update.pdf) - extra ORG dataset: assessment, processing, retraining and results (version 2)
 - [`docs/pdf/5_PrivacyLens_Dataset_Register.pdf`](docs/pdf/5_PrivacyLens_Dataset_Register.pdf) - every dataset used or considered, with source, licence, splits, numbers and results (version 5)
 
 Markdown sources:
