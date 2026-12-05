@@ -109,7 +109,7 @@ Mainly used for coding, debugging, UI improvements, testing, and documentation.
 
    I want you to check whether the current behaviour is intentional and whether it could result in sensitive information being missed. Add tests for the cases that actually matter, and don't change the priority rules without explaining why the existing approach is problematic."
 
-7. **Project Documentation (`README.md` / `docs/`)**
+7. **Project Documentation (`README.md`)**
 
    "Go through the documentation in the project and check whether it accurately explains how the application works.
 
